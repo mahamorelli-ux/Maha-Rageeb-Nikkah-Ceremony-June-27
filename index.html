@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maha & Rageeb — Nikkah Day Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0B3C4D;
+    --teal:#155F77;
+    --teal-soft:#4189A0;
+    --gold:#C2A04C;
+    --gold-soft:#D9C088;
+    --ivory:#FBF6EC;
+    --ivory-deep:#F3EAD6;
+    --ink:#1C2B2A;
+    --line:#D8C9A6;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    background:var(--teal-deep);
+    color:var(--ink);
+    font-family:"Jost",sans-serif;
+    line-height:1.6;
+    padding:32px 16px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .card{
+    max-width:660px;
+    margin:0 auto;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(217,192,136,.18), transparent 55%),
+      var(--ivory);
+    border:1px solid var(--line);
+    box-shadow:0 24px 60px rgba(0,0,0,.35);
+    padding:48px 40px 40px;
+  }
+
+  /* ---- Header ---- */
+  .eyebrow{
+    text-align:center;
+    font-size:.72rem;
+    letter-spacing:.42em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+    font-weight:400;
+    margin-bottom:18px;
+    padding-left:.42em;
+  }
+  .names{
+    font-family:"Cormorant Garamond",serif;
+    text-align:center;
+    font-size:4rem;
+    line-height:1.04;
+    font-weight:500;
+    color:var(--teal-deep);
+    letter-spacing:.01em;
+  }
+  .names .amp{
+    display:block;
+    font-style:italic;
+    font-size:2.1rem;
+    color:var(--gold);
+    font-weight:400;
+    margin:2px 0;
+  }
+  .date-line{
+    text-align:center;
+    margin-top:16px;
+    font-size:.8rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--teal);
+    padding-left:.32em;
+  }
+  .rule{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:26px auto 0;
+    color:var(--gold);
+  }
+  .rule::before,.rule::after{
+    content:"";
+    height:1px;
+    width:70px;
+    background:linear-gradient(to right,transparent,var(--gold));
+  }
+  .rule::after{background:linear-gradient(to left,transparent,var(--gold));}
+  .rule span{font-size:1.1rem;letter-spacing:.3em;}
+
+  /* ---- Section heading ---- */
+  .sec-head{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.7rem;
+    color:var(--teal-deep);
+    text-align:center;
+    margin:0 0 4px;
+    font-weight:600;
+  }
+  .sec-sub{
+    text-align:center;
+    font-size:.68rem;
+    letter-spacing:.34em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:24px;
+    padding-left:.34em;
+  }
+  section{margin-top:46px;}
+
+  /* ---- The Journey (two venues) ---- */
+  .venue{
+    background:var(--ivory-deep);
+    border:1px solid var(--line);
+    padding:22px 24px;
+    text-align:center;
+  }
+  .venue .tag{
+    font-size:.66rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--teal-soft);
+    padding-left:.3em;
+  }
+  .venue .place{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.55rem;
+    color:var(--teal-deep);
+    font-weight:600;
+    margin:6px 0 4px;
+  }
+  .venue .addr{
+    font-size:.86rem;
+    color:var(--ink);
+    opacity:.85;
+  }
+  .journey-link{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    padding:14px 0;
+  }
+  .dots{
+    width:2px;
+    height:26px;
+    background:repeating-linear-gradient(var(--gold) 0 4px, transparent 4px 9px);
+  }
+  .travel-note{
+    background:var(--teal-deep);
+    color:var(--ivory);
+    border-radius:40px;
+    padding:9px 22px;
+    font-size:.82rem;
+    letter-spacing:.04em;
+    text-align:center;
+  }
+  .travel-note b{color:var(--gold-soft);font-weight:500;}
+
+  /* ---- Timeline ---- */
+  .timeline{
+    position:relative;
+    margin-top:6px;
+    padding-left:8px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:92px;
+    top:8px;
+    bottom:8px;
+    width:1px;
+    background:linear-gradient(var(--gold-soft),var(--line),var(--gold-soft));
+  }
+  .event{
+    position:relative;
+    display:grid;
+    grid-template-columns:84px 1fr;
+    gap:26px;
+    padding:13px 0;
+  }
+  .event .time{
+    text-align:right;
+    font-size:.82rem;
+    font-weight:500;
+    color:var(--teal);
+    letter-spacing:.03em;
+    padding-top:2px;
+  }
+  .event .time small{
+    display:block;
+    font-size:.66rem;
+    color:var(--teal-soft);
+    font-weight:400;
+    letter-spacing:.02em;
+  }
+  .event .dot{
+    position:absolute;
+    left:88px;
+    top:9px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px var(--ivory);
+  }
+  .event .body{padding-left:6px;}
+  .event .title{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.32rem;
+    color:var(--teal-deep);
+    font-weight:600;
+    line-height:1.2;
+  }
+  .event .desc{
+    font-size:.85rem;
+    color:var(--ink);
+    opacity:.82;
+    margin-top:2px;
+  }
+  .event.highlight .title{color:var(--gold);}
+
+  /* ---- Experiences ---- */
+  .treats{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:16px;
+  }
+  .treat{
+    border:1px solid var(--line);
+    padding:20px 16px;
+    text-align:center;
+    background:var(--ivory-deep);
+  }
+  .treat .win{
+    font-size:.66rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+  .treat .name{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.35rem;
+    color:var(--teal-deep);
+    font-weight:600;
+    margin:8px 0 6px;
+  }
+  .treat .flavors{
+    font-size:.8rem;
+    color:var(--ink);
+    opacity:.82;
+    line-height:1.5;
+  }
+
+  /* ---- Seating ---- */
+  .seating{
+    border:1px solid var(--line);
+    background:var(--ivory-deep);
+  }
+  .seat-row{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:20px;
+    align-items:baseline;
+    padding:16px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .seat-row:last-child{border-bottom:none;}
+  .seat-row .label{
+    font-family:"Cormorant Garamond",serif;
+    font-size:1.18rem;
+    font-weight:600;
+    color:var(--teal-deep);
+    line-height:1.2;
+  }
+  .seat-row.reserved .label{color:var(--gold);}
+  .seat-row .detail{
+    font-size:.86rem;
+    color:var(--ink);
+    opacity:.85;
+  }
+
+  /* ---- Footer ---- */
+  .closing{
+    margin-top:44px;
+    text-align:center;
+  }
+  .closing .glyph{color:var(--gold);font-size:1.2rem;letter-spacing:.3em;}
+  .closing p{
+    font-family:"Cormorant Garamond",serif;
+    font-style:italic;
+    font-size:1.45rem;
+    color:var(--teal-deep);
+    margin-top:10px;
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width:560px){
+    body{padding:14px 8px;}
+    .card{padding:34px 22px 30px;}
+    .names{font-size:2.9rem;}
+    .names .amp{font-size:1.6rem;}
+    .treats{grid-template-columns:1fr;}
+    .seat-row{grid-template-columns:1fr;gap:4px;padding:14px 18px;}
+    .timeline::before{left:74px;}
+    .event{grid-template-columns:66px 1fr;gap:18px;}
+    .event .dot{left:70px;}
+  }
+
+  @media print{
+    body{background:#fff;padding:0;}
+    .card{box-shadow:none;border:none;max-width:100%;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+
+    <p class="eyebrow">Please join us to celebrate</p>
+    <h1 class="names">Maha<span class="amp">&amp;</span>Rageeb</h1>
+    <p class="date-line">Nikkah &middot; June 27, 2026</p>
+    <div class="rule"><span>&#10047;</span></div>
+
+    <!-- THE JOURNEY -->
+    <section>
+      <h2 class="sec-head">The Journey</h2>
+      <p class="sec-sub">Two venues &middot; one evening</p>
+
+      <div class="venue">
+        <p class="tag">Ceremony</p>
+        <p class="place">Mosque &mdash; Nikkah</p>
+        <p class="addr">8860 W Saint Francis Rd, Frankfort, IL 60423</p>
+      </div>
+
+      <div class="journey-link">
+        <div class="dots"></div>
+        <div class="travel-note">&#9788; <b>39 miles</b> &middot; allow up to <b>1.5 hours</b> with evening traffic</div>
+        <div class="dots"></div>
+      </div>
+
+      <div class="venue">
+        <p class="tag">Reception</p>
+        <p class="place">Shahi Signature Banquets</p>
+        <p class="addr">415 E North Ave, Lombard, IL 60148</p>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section>
+      <h2 class="sec-head">The Evening</h2>
+      <p class="sec-sub">A flow for the day</p>
+
+      <div class="timeline">
+
+        <div class="event highlight">
+          <div class="time">5:00 PM<small>sharp</small></div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Nikkah Ceremony</div>
+            <div class="desc">Please be seated on time. The Imam performs the Nikkah (about 15&ndash;20 minutes), followed by the ring exchange and photographs.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">5:45 PM</div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Depart for the Reception</div>
+            <div class="desc">We&rsquo;ll head to Shahi Signature Banquets together.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">5:45<small>&ndash; 7:00 PM</small></div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Travel Time</div>
+            <div class="desc">Roughly an hour&rsquo;s drive &mdash; please plan for evening traffic.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">7:00<small>&ndash; 7:30 PM</small></div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Arrive at the Banquet</div>
+            <div class="desc">Please aim to be seated by 7:30 PM at the latest.</div>
+          </div>
+        </div>
+
+        <div class="event highlight">
+          <div class="time">7:45 PM</div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Grand Entrance</div>
+            <div class="desc">Maha &amp; Rageeb make their entrance.</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="time">8:00 PM</div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Appetizers &amp; Dinner</div>
+            <div class="desc">Served together &mdash; come hungry.</div>
+          </div>
+        </div>
+
+        <div class="event highlight">
+          <div class="time">10:30 PM</div>
+          <span class="dot"></span>
+          <div class="body">
+            <div class="title">Evening Concludes</div>
+            <div class="desc">Thank you for celebrating with us.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SEATING -->
+    <section>
+      <h2 class="sec-head">Finding Your Seat</h2>
+      <p class="sec-sub">A few gentle notes</p>
+
+      <div class="seating">
+        <div class="seat-row">
+          <div class="label">The Stage</div>
+          <div class="detail">Maha &amp; Rageeb will be seated on stage, with their own table alongside.</div>
+        </div>
+        <div class="seat-row reserved">
+          <div class="label">Reserved &mdash; Family</div>
+          <div class="detail">The front tables on both sides are reserved for immediate family.</div>
+        </div>
+        <div class="seat-row reserved">
+          <div class="label">Reserved &mdash; Rupanty &amp; Cousins</div>
+          <div class="detail">A table near the far side of the venue is set aside for Rupanty and her cousins.</div>
+        </div>
+        <div class="seat-row">
+          <div class="label">Open Seating</div>
+          <div class="detail">All other tables are open &mdash; please find a spot and make yourself at home.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCES -->
+    <section>
+      <h2 class="sec-head">Sip, Snap &amp; Savor</h2>
+      <p class="sec-sub">Throughout the evening</p>
+
+      <div class="treats">
+        <div class="treat">
+          <p class="win">7:30 &ndash; 10:30 PM</p>
+          <p class="name">Photobooth</p>
+          <p class="flavors">Strike a pose &mdash; printed keepsakes to take home.</p>
+        </div>
+        <div class="treat">
+          <p class="win">7:30 &ndash; 9:30 PM</p>
+          <p class="name">Mocktail Cart</p>
+          <p class="flavors">In the lobby &mdash; mint mojito, peach spritz, mango tango, strawberry martini &amp; lychee rose.</p>
+        </div>
+        <div class="treat">
+          <p class="win">8:30 &ndash; 10:30 PM</p>
+          <p class="name">Falooda Cart</p>
+          <p class="flavors">Three flavors &mdash; mango, pistachio &amp; malai.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="closing">
+      <div class="glyph">&#10048; &#10047; &#10048;</div>
+      <p>We can&rsquo;t wait to celebrate with you.</p>
+    </div>
+
+  </div>
+</body>
+</html>
